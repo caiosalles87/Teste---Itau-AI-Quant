@@ -1,0 +1,18 @@
+Coloque aqui os arquivos da carteira teorica do Ibovespa baixados da B3,
+um por QUADRIMESTRE, para reconstruir a composicao historica mensal.
+
+Nome do arquivo (obrigatorio):  IBOV_AAAA_Q.csv
+  - AAAA = ano (ex.: 2020)
+  - Q    = quadrimestre:  1 = jan-abr,  2 = mai-ago,  3 = set-dez
+  Exemplos:  IBOV_2020_1.csv   IBOV_2020_2.csv   IBOV_2020_3.csv
+
+Colunas reconhecidas (qualquer um dos nomes serve):
+  - ticker:  cod | codigo | ticker | papel        (ex.: PETR4)
+  - nome:    asset | nome | acao | empresa
+  - peso:    part | participacao | peso            (opcional)
+
+Depois rode, dentro de backtest_momentum/:
+  python construir_composicao.py --fonte arquivos
+
+O script expande cada quadrimestre nos seus 4 meses e gera
+data/ibov_composicao_mensal.csv (sem vies de sobrevivencia).
